@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crypto Compression Console</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Fira Mono', monospace;
+      background-color: #1b1b1b;
+      color: #f0f0f0;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    #terminal {
+      width: 80%;
+      max-width: 800px;
+      background-color: #0e0e0e;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+    .intro {
+      margin-bottom: 20px;
+      font-size: 1.2em;
+      color: #d0d0d0;
+      text-align: center;
+    }
+    .output {
+      white-space: pre-wrap;
+      margin: 0;
+      font-size: 1.2em;
+    }
+    .input-container {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .input-container input, .input-container select, .input-container button {
+      font-family: inherit;
+      font-size: 1em;
+      padding: 8px;
+      border: none;
+      border-radius: 4px;
+      margin: 0;
+      outline: none;
+    }
+    .input-container input {
+      flex: 1;
+      background-color: #333;
+      color: #f0f0f0;
+    }
+    .input-container button {
+      background-color: #1e90ff;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .input-container button:hover, .input-container button:focus {
+      background-color: #005ec4;
+      transform: scale(1.05);
+    }
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .slider-container input[type="range"] {
+      flex: 1;
+    }
+    .slider-container span {
+      font-size: 1.1em;
+      color: #1e90ff;
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal">
+    <div class="intro">
+      Welcome to the Crypto Compression Console! This tool lets you encode, decode, and compress data interactively. Type your message in the input box below, select an operation, adjust the compression level if needed, and click "Run" to see the results.
+    </div>
+    <div id="display" class="output">Welcome to the Crypto Compression Console!
+Type a message, choose an operation, and get started.
+</div>
+    <div class="input-container">
+      <input type="text" id="input-data" placeholder="Enter your text here" aria-label="Input Text">
+      <select id="operation" aria-label="Operation">
+        <option value="encode">Encode</option>
+        <option value="decode">Decode</option>
+      </select>
+      <button id="execute">Run</button>
+    </div>
+    <div class="slider-container">
+      <label for="compression-level">Compression Level:</label>
+      <input type="range" id="compression-level" min="1" max="9" value="5" aria-label="Compression Level" aria-valuemin="1" aria-valuemax="9" aria-valuenow="5">
+      <span id="compression-level-value">5</span>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
